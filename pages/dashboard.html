@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SkillSync</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <!-- Navbar Container -->
+    <div id="navbar-container"></div>
+
+    <div class="container mt-5 pt-3 flex-grow-1">
+        
+        <div class="row g-4 align-items-center mb-5 animate-up">
+            <div class="col-md-8">
+                <h2 class="text-secondary fw-bold mb-1" style="font-size: 2.5rem; letter-spacing: -1px;"><i class="bi bi-grid-1x2-fill text-primary me-2"></i>Mission Control</h2>
+                <p class="text-muted fs-5 mb-0">Welcome to your personalized workspace. Algorithm actively searching...</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0 d-flex justify-content-md-end gap-2">
+                <a href="/pages/post-project.html" class="btn btn-primary rounded-pill shadow-sm fw-bold px-4 py-2"><i class="bi bi-rocket-fill me-1"></i> Post Project</a>
+            </div>
+        </div>
+        
+        <div class="row g-5">
+            <!-- Left Column Workspace -->
+            <div class="col-lg-8 animate-up delay-1">
+                
+                <!-- Priority Matches (Algorithm Results) -->
+                <div class="card mb-5 border-0 shadow-lg rounded-4 overflow-hidden z-1">
+                    <div class="card-header bg-white border-bottom border-primary border-opacity-10 py-4 px-4 px-md-5 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-warning bg-opacity-10 text-warning d-flex align-items-center justify-content-center p-2 rounded-circle me-3" style="width: 45px; height: 45px;">
+                                <i class="bi bi-lightning-charge-fill fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0 text-secondary fw-bold" style="font-size: 1.3rem;">Top Matches Generated</h5>
+                                <small class="text-muted fw-bold">Live curated opportunities prioritizing your tech stack</small>
+                            </div>
+                        </div>
+                        <a href="/pages/browse.html" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold d-none d-sm-inline-block">View All Explorer</a>
+                    </div>
+                    
+                    <!-- Dynamic Rendering Area -->
+                    <div class="card-body bg-light p-4 p-md-5">
+                        <div class="row g-4 justify-content-center" id="recommended-projects">
+                            <!-- Loader -->
+                            <div class="col-12 py-5 d-flex flex-column align-items-center justify-content-center">
+                                <div class="spinner-grow text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+                                    <span class="visually-hidden">Loading parameters...</span>
+                                </div>
+                                <h5 class="text-secondary fw-bold">Calculating Match Algorithms...</h5>
+                                <p class="text-muted small">Cross-referencing your hard skills with live requests.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Commitments -->
+                <div class="card mb-4 border-0 shadow-sm rounded-4">
+                    <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                        <h5 class="mb-0 text-secondary fw-bold"><i class="bi bi-kanban p-2 bg-light rounded-circle text-primary me-2"></i>My Active Commitments</h5>
+                    </div>
+                    <div class="card-body p-5 text-center">
+                        <div class="mx-auto mb-4 bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center text-primary" style="width: 90px; height: 90px; font-size: 2.5rem;">
+                            <i class="bi bi-clipboard-x"></i>
+                        </div>
+                        <h5 class="text-secondary fw-bold">No Active Projects Yet</h5>
+                        <p class="text-muted col-md-8 mx-auto lead fs-6">You haven't initiated or accepted any team requests. Your dashboard is ready.</p>
+                        <a href="/pages/browse.html" class="btn btn-primary rounded-pill px-4 py-2 mt-3 fw-bold shadow-sm">Explore Open Projects <i class="bi bi-compass-fill ms-1"></i></a>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Right Profile Side -->
+            <div class="col-lg-4 animate-up delay-2">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden sticky-lg-top" style="top: 100px;">
+                    <!-- Premium Header Background -->
+                    <div class="card-header p-0 position-relative border-0" style="height: 120px; background: linear-gradient(135deg, var(--primary) 0%, #34d399 100%);">
+                        <!-- Curved split visual -->
+                        <div class="position-absolute bottom-0 w-100" style="height: 30px; background: white; border-radius: 30px 30px 0 0;"></div>
+                    </div>
+                    
+                    <div class="card-body p-4 pt-0 position-relative bg-white text-center">
+                        
+                        <!-- Actions Gear Button -->
+                        <div class="position-absolute d-flex justify-content-end w-100 pe-4" style="top: -20px; right: 0; z-index: 10;">
+                             <a href="/pages/profile.html" class="btn btn-light bg-white rounded-circle shadow p-2" title="Edit Profile">
+                                <i class="bi bi-gear-wide-connected text-primary fs-5"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Dynamic Profile Setup rendering inside project.js -->
+                        <div id="profile-summary" class="mt-0 z-1 position-relative">
+                            <div class="py-5 text-center">
+                                <div class="spinner-border text-primary border-3" role="status"></div>
+                                <p class="text-muted small mt-3 fw-bold">Syncing profile matrix...</p>
+                            </div>
+                        </div>
+
+                        <!-- Gamification/Progress elements -->
+                        <div class="mt-4 pt-4 border-top">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="small text-secondary fw-bold text-uppercase"><i class="bi bi-bar-chart-fill text-warning me-1"></i>Profile Power</span>
+                                <span class="small text-primary fw-bold">75%</span>
+                            </div>
+                            <div class="progress rounded-pill bg-light" style="height: 10px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 75%; background: linear-gradient(90deg, var(--primary) 0%, #10b981 100%);"></div>
+                            </div>
+                            <p class="small text-muted mt-3 mb-0 lh-sm">Max out your Profile Power by <a href="/pages/profile.html" class="text-primary text-decoration-none fw-bold">adding 3 more precise tech skills</a>. This gives you a massive priority boost in matching.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="mt-auto bg-white border-top py-5">
+        <div class="container text-center">
+            <h5 class="fw-bold text-secondary mb-3"><i class="bi bi-rocket-takeoff-fill text-primary"></i> SkillSync</h5>
+            <p class="small text-muted mb-0">&copy; 2026 SkillSync Developer Platform. No resumes, just code.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/project.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

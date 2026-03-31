@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Project - SkillSync</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <!-- Navbar Container -->
+    <div id="navbar-container"></div>
+
+    <!-- Main Workspace -->
+    <div class="container flex-grow-1 mt-5 pt-4 pb-5">
+        <div class="row w-100 justify-content-center mx-auto g-5">
+            
+            <!-- Left Form Area -->
+            <div class="col-lg-7 animate-up">
+                <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-2 border-primary border-opacity-10">
+                    <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center shadow-md p-2 me-4" style="width: 60px; height: 60px;">
+                        <i class="bi bi-rocket-fill fs-2"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-secondary fw-bold mb-1" style="font-family: 'Outfit', sans-serif;">Create a New Project</h2>
+                        <p class="text-muted mb-0 small">Publish your idea into the ecosystem and find the absolute best skills to build it alongside you.</p>
+                    </div>
+                </div>
+
+                <div class="card p-4 p-md-5 shadow-lg border-0 rounded-4">
+                    <form id="post-project-form">
+                        
+                        <!-- Title Field -->
+                        <div class="mb-4 pb-2">
+                            <label for="title" class="form-label fw-bold text-secondary mb-2"><i class="bi bi-1-circle-fill text-primary me-2"></i>Project Title</label>
+                            <input type="text" class="form-control form-control-lg bg-white shadow-sm" id="title" placeholder="e.g. AI-Powered Study Flashcard App" required>
+                            <div class="form-text text-muted mt-2"><i class="bi bi-info-circle me-1"></i>Keep it clear, exciting, and highly descriptive.</div>
+                        </div>
+                        
+                        <!-- Description Field -->
+                        <div class="mb-4 pb-2">
+                            <label for="description" class="form-label fw-bold text-secondary mb-2"><i class="bi bi-2-circle-fill text-primary me-2"></i>Project Pitch</label>
+                            <textarea class="form-control form-control-lg bg-white shadow-sm" id="description" rows="5" placeholder="What are you building? What problems does it solve? What is the core goal?..." required></textarea>
+                        </div>
+
+                        <!-- Skills Field -->
+                        <div class="mb-4 pb-2">
+                            <label for="skills" class="form-label fw-bold text-secondary mb-2"><i class="bi bi-3-circle-fill text-primary me-2"></i>Required Skills (Matching Engine)</label>
+                            <div class="input-group input-group-lg shadow-sm">
+                                <span class="input-group-text bg-white border-end-0 text-primary fw-bold px-4"><i class="bi bi-tags-fill"></i></span>
+                                <input type="text" class="form-control border-start-0 ps-0 bg-white" id="skills" placeholder="e.g. React, Node.js, UI/UX" required>
+                            </div>
+                            <div class="form-text text-muted fw-bold mt-2"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>Comma separated values. This is strictly used to inject your project into hacker dashboards!</div>
+                        </div>
+
+                        <!-- Team Size Field -->
+                        <div class="mb-5 pb-2">
+                            <label for="team_size" class="form-label fw-bold text-secondary mb-2"><i class="bi bi-4-circle-fill text-primary me-2"></i>Estimated Additional Devs</label>
+                            <div class="input-group input-group-lg shadow-sm">
+                                <span class="input-group-text bg-white border-end-0 text-primary fw-bold px-4"><i class="bi bi-people-fill"></i></span>
+                                <select class="form-select border-start-0 bg-white" id="team_size" required>
+                                    <option value="" disabled selected>Select how many members you need</option>
+                                    <option value="1">1 developer</option>
+                                    <option value="2">2 developers</option>
+                                    <option value="3">3 developers</option>
+                                    <option value="4">4 developers</option>
+                                    <option value="5">5+ developers</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="d-flex flex-column-reverse flex-md-row justify-content-between align-items-center pt-4 border-top">
+                            <a href="/pages/browse.html" class="btn btn-outline-secondary px-4 fw-bold rounded-pill w-100 w-md-auto mt-3 mt-md-0">Cancel</a>
+                            <button type="submit" class="btn btn-primary btn-lg px-5 py-3 fw-bold rounded-pill shadow-sm w-100 w-md-auto">
+                                Deploy Project <i class="bi bi-send-fill ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Helpful Tips Sidebar -->
+            <div class="col-lg-4 d-none d-lg-block animate-up delay-1">
+                <div class="card bg-white border-0 shadow-sm rounded-4 sticky-top p-1" style="top: 100px;">
+                    <div class="card-header bg-white border-0 pt-4 pb-0 text-center">
+                        <div class="bg-warning bg-opacity-10 text-warning d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 60px; height: 60px;">
+                            <i class="bi bi-lightbulb-fill fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold text-secondary mb-1">Tips for Success</h5>
+                        <p class="small text-muted mb-3 border-bottom pb-3 mx-3">Founders who follow this get 4x more requests.</p>
+                    </div>
+                    <div class="card-body px-4 pt-0">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-4">
+                                <strong class="d-block text-secondary small text-uppercase mb-1 fw-bold"><i class="bi bi-bullseye text-primary me-2"></i>Be highly specific</strong>
+                                <span class="text-muted small lh-sm">Vague descriptions attract vague interest. Clearly define the end goal, tech stack, and scope!</span>
+                            </li>
+                            <li class="mb-4">
+                                <strong class="d-block text-secondary small text-uppercase mb-1 fw-bold"><i class="bi bi-diagram-3-fill text-primary me-2"></i>Split technical roles</strong>
+                                <span class="text-muted small lh-sm">Don't expect a single person to know React, Next.js, AWS, Docker, AND be a UI Designer. Build a team!</span>
+                            </li>
+                            <li>
+                                <strong class="d-block text-secondary small text-uppercase mb-1 fw-bold"><i class="bi bi-emoji-smile-fill text-primary me-2"></i>Be welcoming</strong>
+                                <span class="text-muted small lh-sm">Emphasize that motivated learners or junior developers are entirely welcome if they are passionate.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="mt-auto bg-secondary text-white pt-5 pb-3 w-100">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-5 pe-lg-5">
+                    <h5 class="text-white fw-bold mb-3"><i class="bi bi-rocket-takeoff-fill text-primary me-2"></i>SkillSync Platform</h5>
+                    <p class="small text-white-50 lh-lg pe-4">The premier platform for connecting ambitious builders based on technical merit. No fluff, just shipping.</p>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <h6 class="fw-bold mb-4">Ecosystem</h6>
+                    <ul class="list-unstyled small lh-lg">
+                        <li><a href="/pages/browse.html" class="text-white-50 text-decoration-none">Project Explorer</a></li>
+                        <li><a href="/pages/dashboard.html" class="text-white-50 text-decoration-none">Developer Dashboard</a></li>
+                        <li><a href="/pages/post-project.html" class="text-white-50 text-decoration-none">Post Opportunity</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-4">Connect With Us</h6>
+                    <div class="d-flex gap-2 social-icons">
+                        <a href="#" class="btn btn-dark border-secondary rounded-circle"><i class="bi bi-github"></i></a>
+                        <a href="#" class="btn btn-dark border-secondary rounded-circle"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="btn btn-dark border-secondary rounded-circle"><i class="bi bi-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-5 mb-4 opacity-25">
+            <div class="text-center small text-white-50">
+                &copy; 2026 SkillSync Hackathon MVP. Created for impact.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/project.js"></script>
+</body>
+</html>
